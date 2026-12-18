@@ -9,6 +9,8 @@ namespace HexZeta.PlantTools.RvmViewer
     {
         public RvmParser(List<string> cont)
         {
+            Node = new PdmsNode();
+
             for (index = 0; index < cont.Count; )
             {
                 if (cont[index++] == "CNTB")
@@ -125,21 +127,20 @@ namespace HexZeta.PlantTools.RvmViewer
                 else if (flag == "PRIM")
                 {
                     index++;
-                    RvmPrim prim = null;
+                    RvmPrim? prim = null;
                     switch (cont[index++].Trim())
                     {
                         case "1": prim = new RvmPrimPYRA(cont, ref index); break;
                         case "2": prim = new RvmPrimBox(cont, ref index); break;
-                        case "8": prim = new RvmPrimCyli(cont, ref index); break;
                         case "3": prim = new RvmPrimRTOR(cont, ref index); break;
                         case "4": prim = new RvmPrimSCTO(cont, ref index); break;
                         case "5": prim = new RvmPrimDISH(cont, ref index); break;
                         case "6": prim = new RvmPrimDISH(cont, ref index); break;
                         case "7": prim = new RvmPrimREDU(cont, ref index); break;
-                        case "11": prim = new RvmPrimSEXT(cont, ref index); break;
-
-                        case "10": prim = new RvmPrimOther(cont, ref index); break;
+                        case "8": prim = new RvmPrimCyli(cont, ref index); break;
                         case "9": prim = new RvmPrimOther(cont, ref index); break;
+                        case "10": prim = new RvmPrimOther(cont, ref index); break;
+                        case "11": prim = new RvmPrimSEXT(cont, ref index); break;
 
                         default: throw new Exception("未知的类型"); 
                     }
